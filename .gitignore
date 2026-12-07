@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Runtime data
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs & misc
+*.log
+npm-debug.log*
+.DS_Store
+.env

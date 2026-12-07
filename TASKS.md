@@ -1,4 +1,4 @@
-# TASKS.md — PowerTracking
+# TASKS.md — ZPowerTracking
 
 Project status and task checklist. See [README.md](README.md) and [docs/GUIDE.md](docs/GUIDE.md) for setup and usage.
 
@@ -6,7 +6,7 @@ Project status and task checklist. See [README.md](README.md) and [docs/GUIDE.md
 - [x] Node 22+ runtime with built-in `node:sqlite` (WAL mode)
 - [x] Config module (`src/config.js`) with defaults, normalization, and persistence in `data/config.json`
 - [x] SQLite schema: `telemetry_raw`, `rollup_watermarks`, `rollup_hourly`, `rollup_daily`, `rollup_weekly`, `rollup_monthly`
-- [x] Reset/clean `data/powertracking.db` for fresh real-data polling
+- [x] Reset/clean database for fresh real-data polling (`zpowertracking.db`, keeping legacy fallback if `powertracking.db` exists)
 
 ## Phase 1 — Data Collection (`apcupsd`)
 - [x] apcupsd NIS TCP client (`127.0.0.1:3551` configurable) with status parser
@@ -42,10 +42,12 @@ Project status and task checklist. See [README.md](README.md) and [docs/GUIDE.md
 - [x] Reworked Reports page: top frequency tabs (`Hourly`, `Daily`, `Weekly`, `Monthly`), named report list, side detail panel with kWh/Peak W/Avg W/Uptime/Cost, temporary cost-per-kWh rate override, and `.xlsx` export
 - [x] Settings page: full utilization of `currencySymbol`, `electricityPricePerKWh`, `pcActiveThresholdWatts`, `pollIntervalMs`, retention, and compaction toggles
 
-## Phase 5 — Docs, Docker & Verification
-- [x] Short documentation in `docs/GUIDE.md` and updated `README.md`
+## Phase 5 — Rename, Docs, Docker & Release
+- [x] Rename project to `ZPowerTracking` across codebase, package manifests, Docker, and docs
+- [x] Short documentation in `docs/GUIDE.md` and updated `README.md` with Docker & local run instructions
 - [x] Multi-stage `Dockerfile` and `docker-compose.yml` (`network_mode: host`, `./data:/app/data`)
-- [x] Build Docker image (`powertracking:latest`) and verify clean-DB container startup & API/UI health
+- [x] Build Docker image (`zpowertracking:latest`) and verify clean-DB container startup & API/UI health
+- [x] Commit changes to GitHub (`ZeroKun265/ZPowerTracking`) and publish release
 
 ## Future / Nice-to-Have Ideas
 - [ ] Optional CSV export alongside `.xlsx`

@@ -89,7 +89,7 @@ export default function App() {
       } catch (err) {
         if (cancelled) return;
         setApiError(
-          `Cannot connect to PowerTracking backend (${err?.message || 'network error'}). Make sure the backend is running on port 3000 (\`npm start\`).`,
+          `Cannot connect to ZPowerTracking backend (${err?.message || 'network error'}). Make sure the backend is running on port 3000 (\`npm start\`).`,
         );
       }
     })();
@@ -145,7 +145,7 @@ function Sidebar({ page, onPage, running, liveWs, onControl }) {
           <Zap className="h-4 w-4 text-white" />
         </div>
         <div>
-          <div className="text-sm font-semibold tracking-tight text-slate-100">PowerTracking</div>
+          <div className="text-sm font-semibold tracking-tight text-slate-100">ZPowerTracking</div>
           <div className="text-[11px] text-slate-500">apcupsd monitor</div>
         </div>
       </div>

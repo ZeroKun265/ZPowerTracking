@@ -1,0 +1,21 @@
+# Node / build artifacts
+node_modules
+frontend/node_modules
+dist
+frontend/dist
+data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+npm-debug.log*
+
+# VCS / editor
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+*.md
+!README.md

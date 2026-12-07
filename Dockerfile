@@ -1,5 +1,5 @@
 # -----------------------------------------------------------------------------
-# PowerTracking — multi-stage image
+# ZPowerTracking — multi-stage image
 #   build   : compile the React/Vite frontend into frontend/dist
 #   prod    : Node runtime + backend + built SPA (served on one origin)
 #

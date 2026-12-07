@@ -17,7 +17,9 @@ let db = null;
 export function openDb(dataDir = path.join(ROOT, 'data')) {
   if (db) return db;
   fs.mkdirSync(dataDir, { recursive: true });
-  const file = path.join(dataDir, 'powertracking.db');
+  const preferred = path.join(dataDir, 'zpowertracking.db');
+  const legacy = path.join(dataDir, 'powertracking.db');
+  const file = !fs.existsSync(preferred) && fs.existsSync(legacy) ? legacy : preferred;
   db = new DatabaseSync(file, { mode: 'c' });
   db.exec('PRAGMA journal_mode = WAL;');
   db.exec('PRAGMA synchronous = NORMAL;');

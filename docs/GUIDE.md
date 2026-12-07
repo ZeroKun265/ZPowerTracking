@@ -1,6 +1,6 @@
-# PowerTracking Guide
+# ZPowerTracking Guide
 
-A short reference covering how PowerTracking measures power, uptime, reports, and exports.
+A short reference covering how ZPowerTracking measures power, uptime, reports, and exports.
 
 ## 1. How Measurements Work
 - **Real-time Watts**: Computed from `(LOADPCT / 100) * NOMPOWER` reported by `apcupsd` (falling back to direct wattage fields if `LOADPCT` is absent, or `900W` default if `NOMPOWER` is unreported).
@@ -28,9 +28,9 @@ A short reference covering how PowerTracking measures power, uptime, reports, an
 - **Excel Export**: Click **Export <Tier> (.xlsx)** to download an Excel spreadsheet containing every finalized database row for the selected frequency tier.
 
 ## 4. Clean Docker Test on Another PC
-1. Copy the repository (without `data/powertracking.db`) or mount a fresh host directory to `/app/data`:
+1. Clone the repository and start with an empty `./data` directory (or mount a fresh host directory to `/app/data`):
    ```bash
    docker compose up -d --build
    ```
-2. On first boot with an empty `/app/data`, PowerTracking creates a fresh `powertracking.db`, default `config.json`, and default `widgets.json`, and immediately begins polling `apcupsd` on `127.0.0.1:3551`.
+2. On first boot with an empty `/app/data`, ZPowerTracking creates a fresh `zpowertracking.db`, default `config.json`, and default `widgets.json`, and immediately begins polling `apcupsd` on `127.0.0.1:3551`.
 3. Adjust your currency symbol, electricity price per kWh, and PC-on watt threshold under **Settings**.

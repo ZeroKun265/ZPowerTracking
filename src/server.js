@@ -401,7 +401,7 @@ app.get('/api/reports/export', async (req, res) => {
   const rows = buildReportRows(tier, price);
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'PowerTracking';
+  wb.creator = 'ZPowerTracking';
   wb.created = new Date();
   const sheetName = `${tier.charAt(0).toUpperCase() + tier.slice(1)} Reports`;
   const ws = wb.addWorksheet(sheetName, { views: [{ state: 'frozen', ySplit: 1 }] });
@@ -463,7 +463,7 @@ app.get('/api/reports/export', async (req, res) => {
 
   const dateTag = new Date().toISOString().slice(0, 10);
   res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  res.setHeader('Content-Disposition', `attachment; filename="powertracking-${tier}-${dateTag}.xlsx"`);
+  res.setHeader('Content-Disposition', `attachment; filename="zpowertracking-${tier}-${dateTag}.xlsx"`);
   await wb.xlsx.write(res);
   res.end();
 });
@@ -568,7 +568,7 @@ try {
   } else {
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || req.path === '/ws') return next();
-      res.type('text').send('PowerTracking API is running. Build the frontend (npm --prefix frontend run build) to see the UI.');
+      res.type('text').send('ZPowerTracking API is running. Build the frontend (npm --prefix frontend run build) to see the UI.');
     });
   }
 } catch {}
@@ -580,7 +580,7 @@ wss.on('connection', (ws) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\n⚡ PowerTracking API listening on http://localhost:${PORT}`);
+  console.log(`\n⚡ ZPowerTracking API listening on http://localhost:${PORT}`);
   tick();
   setInterval(tick, 15_000);
   setInterval(pruneTick, 60_000);

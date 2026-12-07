@@ -179,7 +179,7 @@ export default function SettingsPage({ config, onConfig, control, onControl }) {
       {/* Connection */}
       <Section
         title="apcupsd connection"
-        hint="How PowerTracking reads UPS telemetry. 'auto' prefers the NIS TCP port and falls back to the apcaccess CLI."
+        hint="How ZPowerTracking reads UPS telemetry. 'auto' prefers the NIS TCP port and falls back to the apcaccess CLI."
       >
         <div className="flex flex-wrap items-end gap-4">
           <div className="field">

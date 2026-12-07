@@ -1,15 +1,15 @@
-# PowerTracking — self-contained compose stack.
+# ZPowerTracking — self-contained compose stack.
 #
 # apcupsd is a host daemon, so the recommended setup uses host networking:
 # the container reads apcupsd's NIS TCP port (default 3551) on localhost.
-# See README.md "Running with apcupsd inside Docker" for a containerized option.
+# See README.md "Running with apcupsd" for setup details.
 services:
-  powertracking:
+  zpowertracking:
     build:
       context: .
       dockerfile: Dockerfile
-    image: powertracking:latest
-    container_name: powertracking
+    image: zpowertracking:latest
+    container_name: zpowertracking
     network_mode: host
     environment:
       - PORT=3000

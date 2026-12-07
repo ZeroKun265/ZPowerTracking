@@ -1,5 +1,5 @@
 {
-  "name": "powertracking",
+  "name": "zpowertracking",
   "version": "1.0.0",
   "description": "Self-hostable APC UPS monitoring via apcupsd with telemetry storage, analytics, and a configurable dashboard.",
   "type": "module",
