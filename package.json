@@ -1,0 +1,19 @@
+{
+  "name": "powertracking",
+  "version": "1.0.0",
+  "description": "Self-hostable APC UPS monitoring via apcupsd with telemetry storage, analytics, and a configurable dashboard.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

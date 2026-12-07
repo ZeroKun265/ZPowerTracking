@@ -1,0 +1,20 @@
+# PowerTracking — self-contained compose stack.
+#
+# apcupsd is a host daemon, so the recommended setup uses host networking:
+# the container reads apcupsd's NIS TCP port (default 3551) on localhost.
+# See README.md "Running with apcupsd inside Docker" for a containerized option.
+services:
+  powertracking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: powertracking:latest
+    container_name: powertracking
+    network_mode: host
+    environment:
+      - PORT=3000
+      - PT_DATA_DIR=/app/data
+    volumes:
+      # Persist SQLite DB + config.json across restarts.
+      - ./data:/app/data
+    restart: unless-stopped

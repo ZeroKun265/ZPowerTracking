@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b0e14;
+  --bg-sidebar: #0f131b;
+  --bg-panel: #141922;
+  --bg-panel-elevated: #1b2230;
+  --bg-input: #0d1118;
+  --border-subtle: #252f40;
+  --border-strong: #324056;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: #e6ecf5;
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+}
+
+/* Thin scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2b3648;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Solid hardware-telemetry panel style */
+.card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.panel-header {
+  background-color: var(--bg-panel-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-panel-elevated);
+  color: #dbe4f0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background-color 0.12s, border-color 0.12s, transform 0.05s;
+}
+.btn:hover {
+  background-color: #232c3d;
+  border-color: #465773;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #60a5fa;
+}
+.btn-danger {
+  background-color: #3b141a;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+.btn-danger:hover {
+  background-color: #4c1920;
+  border-color: #991b1b;
+}
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.field label {
+  font-size: 0.78rem;
+  color: #96a7c2;
+  font-weight: 500;
+}
+.input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.48rem 0.65rem;
+  color: #e6ecf5;
+  font-size: 0.88rem;
+  outline: none;
+}
+.input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
+}
+
+/* react-grid-layout overrides */
+.rag {
+  position: relative;
+}
+.rag > .react-grid-item {
+  transition: transform 150ms ease, width 150ms ease, height 150ms ease;
+}
+.rag > .react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.rag > .react-grid-item.react-draggable-dragging {
+  z-index: 50;
+  transition: none;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  border-color: #3b82f6;
+}
+.rag > .react-grid-item.resizing {
+  z-index: 50;
+  transition: none;
+  border-color: #3b82f6;
+}
+.rag > .react-grid-item.react-grid-placeholder {
+  background-color: #16233a;
+  border: 2px dashed #3b82f6;
+  border-radius: 10px;
+  opacity: 0.9;
+}
+.react-grid-item > .react-resizable-handle {
+  width: 20px;
+  height: 20px;
+  bottom: 2px;
+  right: 2px;
+  z-index: 20;
+}
+.react-grid-item > .react-resizable-handle::after {
+  border-right: 2px solid #4e607d;
+  border-bottom: 2px solid #4e607d;
+  width: 8px;
+  height: 8px;
+  right: 5px;
+  bottom: 5px;
+}
+.react-grid-item:hover > .react-resizable-handle::after {
+  border-right-color: #60a5fa;
+  border-bottom-color: #60a5fa;
+}
