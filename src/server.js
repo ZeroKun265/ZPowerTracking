@@ -196,7 +196,7 @@ app.get('/api/summary', (_req, res) => {
   // Fetch back to 48h ago so an active session started yesterday is measured continuously.
   const lookbackStart = Math.min(todayStartMs, now - 48 * 3600_000);
   const samples = getRawSamples({ from: lookbackStart, to: now, limit: 250000 });
-  const maxGapMs = Math.max((cfg.pollIntervalMs || 2000) * 15, 60_000);
+  const maxGapMs = cfg.pollIntervalMs || 2000;
 
   const summary = computeLiveSummary(samples, {
     now,
@@ -235,7 +235,7 @@ app.get('/api/analytics', (req, res) => {
   const t = to !== undefined ? Number(to) : undefined;
   const cfg = getConfig();
   const now = Date.now();
-  const maxGapMs = Math.max((cfg.pollIntervalMs || 2000) * 15, 60_000);
+  const maxGapMs = cfg.pollIntervalMs || 2000;
 
   if (tier === 'raw') {
     const startMs = f ?? now - 3600_000;
@@ -352,7 +352,7 @@ app.get('/api/reports', (req, res) => {
   const now = Date.now();
   const curStart = bucketStartMs(tier, now);
   const curEnd = bucketEndMs(tier, curStart);
-  const maxGapMs = Math.max((cfg.pollIntervalMs || 2000) * 15, 60_000);
+  const maxGapMs = cfg.pollIntervalMs || 2000;
   const curSamples = getRawSamples({ from: curStart, to: now, limit: 250000 });
   let current = null;
   if (curSamples.length > 0) {

@@ -7,7 +7,7 @@ const ONBATTERY_RE = /ONBATT|CALIB|OFFBATT/;
  * @param {number} bEnd            bucket/window end in ms (caps final interval)
  * @param {number} threshold       watts at or above which PC is considered "on"
  * @param {object} [opts]
- * @param {number} [opts.maxGapMs=60000]  cap single-interval dt to avoid counting downtime gaps
+ * @param {number} [opts.maxGapMs=60000]  cap single-interval dt (the configured poll interval) to avoid counting downtime gaps as energy
  * @param {number|null} [opts.nextTsAfterEnd=null] optional timestamp of first sample after bEnd
  */
 export function aggregateSamples(samples, bEnd, threshold = 35, opts = {}) {

@@ -12,6 +12,36 @@ import { fmtAxisTime, fmtDateTime } from '../lib/format';
 
 ChartJS.register(LinearScale, LineElement, PointElement, Tooltip, Legend);
 
+// Break a line across long time gaps (e.g. the UPS/collector was offline for a
+// while) instead of interpolating a diagonal ramp. A gap larger than the
+// dataset's typical spacing — but at least this floor — inserts a {x, y:null}
+// point so Chart.js stops the line and leaves the gap open.
+const GAP_FLOOR_MS = 30_000;
+const GAP_FACTOR = 4;
+
+function median(values) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function insertGapBreaks(points) {
+  const gaps = [];
+  for (let i = 1; i < points.length; i++) gaps.push(points[i].x - points[i - 1].x);
+  const threshold = Math.max(GAP_FLOOR_MS, median(gaps) * GAP_FACTOR);
+  if (!isFinite(threshold) || threshold <= 0) return points;
+
+  const out = [];
+  for (let i = 0; i < points.length; i++) {
+    out.push(points[i]);
+    if (i < points.length - 1 && points[i + 1].x - points[i].x > threshold) {
+      out.push({ x: points[i].x, y: null });
+    }
+  }
+  return out;
+}
+
 // `datasets`: array of { label, data: [{x,y}], borderColor, yAxisID, fill }
 // x values are epoch ms; rendered on a numeric time axis with adaptive tick labels.
 export default function LineChart({ datasets, height = 220 }) {
@@ -47,12 +77,13 @@ export default function LineChart({ datasets, height = 220 }) {
     () => ({
       datasets: datasets.map((d) => ({
         label: d.label,
-        data: d.data || [],
+        data: insertGapBreaks(d.data || []),
         borderColor: d.borderColor,
         backgroundColor: d.backgroundColor || d.borderColor,
         yAxisID: d.yAxisID || 'y',
         fill: !!d.fill,
         tension: 0.25,
+        spanGaps: false,
         borderWidth: 2,
         pointRadius: (d.data?.length || 0) <= 30 ? 2 : 0,
         pointHoverRadius: 4,

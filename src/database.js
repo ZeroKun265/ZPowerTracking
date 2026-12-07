@@ -388,7 +388,7 @@ function compactTier(d, tier, startTs, now, threshold, maxGapMs) {
 export function runCompaction(now = Date.now(), cfg = getConfig()) {
   const enabled = TIER_ORDER.filter((t) => cfg.compaction?.[t] !== false);
   const threshold = cfg.pcActiveThresholdWatts ?? 35;
-  const maxGapMs = Math.max((cfg.pollIntervalMs || 2000) * 15, 60_000);
+  const maxGapMs = cfg.pollIntervalMs || 2000;
   const d = getDb();
   const earliest = minRawTs();
   const processed = {};
@@ -421,7 +421,7 @@ export function runCompaction(now = Date.now(), cfg = getConfig()) {
 export function recomputeRollupsFromRaw(now = Date.now(), cfg = getConfig()) {
   const enabled = TIER_ORDER.filter((t) => cfg.compaction?.[t] !== false);
   const threshold = cfg.pcActiveThresholdWatts ?? 35;
-  const maxGapMs = Math.max((cfg.pollIntervalMs || 2000) * 15, 60_000);
+  const maxGapMs = cfg.pollIntervalMs || 2000;
   const d = getDb();
   const earliest = minRawTs();
   if (earliest == null) return {};
